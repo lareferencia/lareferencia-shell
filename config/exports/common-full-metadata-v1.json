@@ -1,15 +1,13 @@
 {
   "specVersion": 1,
   "name": "common-full-metadata",
-  "version": "1.1",
+  "version": "1.2",
   "inputSchema": "xoai",
   "fields": {
     "titles": {
       "forEach": [
-        "dc.title.alternative",
-        "dc.title.none",
-        "dc.title.subtitle",
-        "dc.title.translated"
+        "dc.title",
+        "dc.title.*"
       ],
       "occurrenceStart": "value",
       "includeContext": [
@@ -30,8 +28,10 @@
     },
     "creators": {
       "forEach": [
+        "dc.creator",
+        "dc.creator.*",
         "dc.contributor.author",
-        "dc.creator.none"
+        "dc.contributor.author.*"
       ],
       "occurrenceStart": "value",
       "includeContext": [
@@ -52,30 +52,12 @@
     },
     "contributors": {
       "forEach": [
-        "dc.contributor.advisor",
-        "dc.contributor.audiovisualdesigner",
-        "dc.contributor.colaborator",
-        "dc.contributor.compilator",
-        "dc.contributor.compiler",
-        "dc.contributor.corpauthor",
-        "dc.contributor.corporatename",
-        "dc.contributor.datamanager",
-        "dc.contributor.editor",
-        "dc.contributor.educationalvalidator",
-        "dc.contributor.graphicaldesigner",
-        "dc.contributor.illustrator",
-        "dc.contributor.none",
-        "dc.contributor.other",
-        "dc.contributor.projectleader",
-        "dc.contributor.projectmember",
-        "dc.contributor.referee",
-        "dc.contributor.relatedperson",
-        "dc.contributor.researcher",
-        "dc.contributor.researchgroup",
-        "dc.contributor.rol",
-        "dc.contributor.role",
-        "dc.contributor.subjectmatterexpert",
-        "dc.contributor.translator"
+        "dc.contributor",
+        "dc.contributor.*"
+      ],
+      "excludeElements": [
+        "dc.contributor.author",
+        "dc.contributor.author.*"
       ],
       "occurrenceStart": "value",
       "includeContext": [
@@ -96,19 +78,8 @@
     },
     "keywords": {
       "forEach": [
-        "dc.subject.armarc",
-        "dc.subject.ddc",
-        "dc.subject.decs",
-        "dc.subject.keyword",
-        "dc.subject.keywords",
-        "dc.subject.lcsh",
-        "dc.subject.lemb",
-        "dc.subject.mesh",
-        "dc.subject.none",
-        "dc.subject.other",
-        "dc.subject.proposal",
-        "dc.subject.spines",
-        "dc.subject.unesco"
+        "dc.subject",
+        "dc.subject.*"
       ],
       "occurrenceStart": "value",
       "includeContext": [
@@ -129,21 +100,8 @@
     },
     "descriptions": {
       "forEach": [
-        "dc.description.abstract",
-        "dc.description.abstractenglish",
-        "dc.description.degreelevel",
-        "dc.description.degreename",
-        "dc.description.edition",
-        "dc.description.methods",
-        "dc.description.none",
-        "dc.description.notes",
-        "dc.description.program",
-        "dc.description.researcharea",
-        "dc.description.resumen",
-        "dc.description.sponsorship",
-        "dc.description.statementofresponsibility",
-        "dc.description.tableofcontents",
-        "dc.description.version"
+        "dc.description",
+        "dc.description.*"
       ],
       "occurrenceStart": "value",
       "includeContext": [
@@ -164,10 +122,8 @@
     },
     "publishers": {
       "forEach": [
-        "dc.publisher.faculty",
-        "dc.publisher.none",
-        "dc.publisher.place",
-        "dc.publisher.providerCountry"
+        "dc.publisher",
+        "dc.publisher.*"
       ],
       "occurrenceStart": "value",
       "includeContext": [
@@ -188,13 +144,8 @@
     },
     "dates": {
       "forEach": [
-        "dc.date.accessioned",
-        "dc.date.available",
-        "dc.date.copyright",
-        "dc.date.created",
-        "dc.date.issued",
-        "dc.date.none",
-        "dc.date.submitted"
+        "dc.date",
+        "dc.date.*"
       ],
       "occurrenceStart": "value",
       "includeContext": [
@@ -215,15 +166,8 @@
     },
     "types": {
       "forEach": [
-        "dc.type.coar",
-        "dc.type.coarversion",
-        "dc.type.content",
-        "dc.type.dcmi-type-vocabulary",
-        "dc.type.driver",
-        "dc.type.none",
-        "dc.type.redcol",
-        "dc.type.spa",
-        "dc.type.version"
+        "dc.type",
+        "dc.type.*"
       ],
       "occurrenceStart": "value",
       "includeContext": [
@@ -244,10 +188,8 @@
     },
     "formats": {
       "forEach": [
-        "dc.format.extent",
-        "dc.format.medium",
-        "dc.format.mimetype",
-        "dc.format.none"
+        "dc.format",
+        "dc.format.*"
       ],
       "occurrenceStart": "value",
       "includeContext": [
@@ -268,19 +210,8 @@
     },
     "identifiers": {
       "forEach": [
-        "dc.identifier.canvas",
-        "dc.identifier.citation",
-        "dc.identifier.doi",
-        "dc.identifier.eisbn",
-        "dc.identifier.interactividad",
-        "dc.identifier.isbn",
-        "dc.identifier.issn",
-        "dc.identifier.local",
-        "dc.identifier.none",
-        "dc.identifier.other",
-        "dc.identifier.reutilizacion",
-        "dc.identifier.uri",
-        "dc.identifier.url"
+        "dc.identifier",
+        "dc.identifier.*"
       ],
       "occurrenceStart": "value",
       "includeContext": [
@@ -301,8 +232,8 @@
     },
     "sources": {
       "forEach": [
-        "dc.source.none",
-        "dc.source.uri"
+        "dc.source",
+        "dc.source.*"
       ],
       "occurrenceStart": "value",
       "includeContext": [
@@ -323,8 +254,8 @@
     },
     "languages": {
       "forEach": [
-        "dc.language.iso",
-        "dc.language.none"
+        "dc.language",
+        "dc.language.*"
       ],
       "occurrenceStart": "value",
       "includeContext": [
@@ -345,17 +276,8 @@
     },
     "relations": {
       "forEach": [
-        "dc.relation.citationedition",
-        "dc.relation.citationendpage",
-        "dc.relation.citationstartpage",
-        "dc.relation.citationvolume",
-        "dc.relation.conferencedate",
-        "dc.relation.conferenceplace",
-        "dc.relation.indexed",
-        "dc.relation.ispartofbook",
-        "dc.relation.ispartofconference",
-        "dc.relation.none",
-        "dc.relation.references"
+        "dc.relation",
+        "dc.relation.*"
       ],
       "occurrenceStart": "value",
       "includeContext": [
@@ -376,8 +298,8 @@
     },
     "coverage": {
       "forEach": [
-        "dc.coverage.none",
-        "dc.coverage.spatial"
+        "dc.coverage",
+        "dc.coverage.*"
       ],
       "occurrenceStart": "value",
       "includeContext": [
@@ -398,15 +320,8 @@
     },
     "rights": {
       "forEach": [
-        "dc.rights.access",
-        "dc.rights.accessrights",
-        "dc.rights.coar",
-        "dc.rights.creativecommons",
-        "dc.rights.holder",
-        "dc.rights.licencia",
-        "dc.rights.license",
-        "dc.rights.none",
-        "dc.rights.uri"
+        "dc.rights",
+        "dc.rights.*"
       ],
       "occurrenceStart": "value",
       "includeContext": [
@@ -457,44 +372,123 @@
           "select": ":name",
           "type": "string",
           "many": true
+        },
+        "url": {
+          "select": ":url",
+          "type": "string",
+          "many": true
+        },
+        "baseURL": {
+          "select": ":baseURL",
+          "type": "string",
+          "many": true
+        },
+        "repositoryURL": {
+          "select": ":repositoryURL",
+          "type": "string",
+          "many": true
+        },
+        "institutionURL": {
+          "select": ":institutionURL",
+          "type": "string",
+          "many": true
         }
       }
     },
     "bundles": {
-      "forEach": "bundles",
-      "fields": {}
+      "forEach": "bundles.bundle",
+      "fields": {
+        "name": {
+          "select": ":name",
+          "type": "string",
+          "many": true
+        },
+        "bitstreams": {
+          "forEach": "bitstreams.bitstream",
+          "fields": {
+            "name": {
+              "select": ":name",
+              "type": "string",
+              "many": true
+            },
+            "format": {
+              "select": ":format",
+              "type": "string",
+              "many": true
+            },
+            "size": {
+              "select": ":size",
+              "type": "string",
+              "many": true
+            },
+            "url": {
+              "select": ":url",
+              "type": "string",
+              "many": true
+            },
+            "primary": {
+              "select": ":primary",
+              "type": "string",
+              "many": true
+            },
+            "description": {
+              "select": ":description",
+              "type": "string",
+              "many": true
+            },
+            "checksum": {
+              "select": ":checksum",
+              "type": "string",
+              "many": true
+            },
+            "checksumAlgorithm": {
+              "select": ":checksumAlgorithm",
+              "type": "string",
+              "many": true
+            },
+            "originalName": {
+              "select": ":originalName",
+              "type": "string",
+              "many": true
+            },
+            "sid": {
+              "select": ":sid",
+              "type": "string",
+              "many": true
+            },
+            "drm": {
+              "select": ":drm",
+              "type": "string",
+              "many": true
+            }
+          }
+        }
+      }
     },
     "additionalMetadata": {
       "forEach": [
-        "dc.audience.none",
-        "dc.thesis.discipline",
-        "dc.thesis.level",
-        "dc.thesis.name",
-        "dcterms.abstract.none",
-        "dcterms.audience.none",
-        "dcterms.bibliographicCitation.none",
-        "dcterms.description.none",
-        "dcterms.extent.none",
-        "dcterms.license.none",
-        "dcterms.subject.Lemb",
-        "dcterms.subject.none",
-        "dspace.entity.type",
-        "lom.aggregationLevel.none",
-        "lom.context.educativeLevel",
-        "lom.context.gradeGroup",
-        "lom.difficulty.none",
-        "lom.intentedEndUserRole.none",
-        "lom.intentedEndUserRole.populationGroup",
-        "lom.interactivityLevel.none",
-        "lom.interactivitytype.none",
-        "lom.language.none",
-        "lom.resourceType.core",
-        "lom.resourceType.detail",
-        "lom.resourceType.main",
-        "lom.semanticDensity.none",
-        "lom.status.none",
-        "lom.structure.none",
-        "oaire.fundername.none"
+        "dc.audience",
+        "dc.audience.*",
+        "dc.thesis",
+        "dc.thesis.*",
+        "datacite",
+        "datacite.*",
+        "dcterms",
+        "dcterms.*",
+        "dspace",
+        "dspace.*",
+        "lom",
+        "lom.*",
+        "oaire",
+        "oaire.*",
+        "relation",
+        "relation.*",
+        "renati",
+        "renati.*",
+        "sc",
+        "sc.*",
+        "thesis",
+        "thesis.*"
       ],
       "occurrenceStart": "value",
       "includeContext": [

@@ -5,7 +5,7 @@ Estos son los perfiles de ejemplo mantenidos en el repositorio del shell.
 | Archivo | Versión | Contenido |
 | --- | --- | --- |
 | `publications-v1.json` | 1.0 | Ejemplo inicial: identificadores, dark, títulos y abstracts. |
-| `common-full-metadata-v1.json` | 1.1 | Metadata completa de UY y AREANDINA en 19 familias comunes. Calificadores opcionales y extensiones identificadas por `path`. |
+| `common-full-metadata-v1.json` | 1.2 | Metadata en 19 familias comunes. Incluye valores XOAI anidados, calificadores, extensiones con `path` y enlaces a archivos. |
 | `classification-embeddings-v1.json` | 2.0 | Títulos, descripciones y keywords de todas las variantes de Dublin Core. |
 | `bibliographic-roles-v1.json` | 1.0 | Títulos, descripciones, keywords, tipos, afiliaciones y financiadores para el preparador de metadata de embeddings. |
 | `subjects-ford-v1.json` | 1.0 | Registros con una materia cuyo valor empieza por una URI FORD de BECyT o de Perú. Exporta títulos, descripciones y todas las materias. |
