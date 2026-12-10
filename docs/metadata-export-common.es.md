@@ -87,7 +87,7 @@ asociar a cada texto los campos que le siguen.
 
 ```text
 export-mapping-validate --mapping /config/exports/common-full-metadata-v1.json
-export-metadata --networks UY,AREANDINA --variant processed --format jsonl --mapping /config/exports/common-full-metadata-v1.json --output /exports
+export-metadata --networks RED_A,RED_B --variant processed --format jsonl --mapping /config/exports/common-full-metadata-v1.json --output /exports
 ```
 
 La salida preserva los valores bajo las familias y extensiones definidas en
@@ -96,19 +96,4 @@ vocabularios e idiomas entre repositorios.
 
 ## Verificación
 
-El perfil 1.1 generó el paquete `exp-213561cc-7716-4eb4-b14c-972a9d2d3c42` y exportó conjuntamente
-22.700 registros de UY y 4.000 de AREANDINA: estado `COMPLETE`, cero errores.
-Todos contienen las mismas 19 familias. Se compararon sus 1.006.015 valores
-(737.971 de UY y 268.044 de AREANDINA) con los XML usados, conservando texto,
-idiomas, orden por ruta/campo, vacíos y repeticiones. Se comprobaron además los
-localizadores SQLite y los hashes de los archivos del paquete.
-
-Los ejemplos [UY](examples/common-uy.json) y
-[AREANDINA](examples/common-areandina.json) cumplen el mismo esquema JSON.
-Las 25 pruebas del exportador pasan; incluyen selectores combinados, orden del
-XML, deduplicación de coincidencias entre selectores, calificadores, esquemas,
-asociación de idioma, roles de autor/asesor y rechazo de configuraciones inválidas.
-
-Se comprobó la ausencia de `schema` en todas las ocurrencias, y que las extensiones
-conservan únicamente `path` como contexto. El esquema JSON rechaza tanto `schema`
-como `qualifier` en extensiones. Los ejemplos corresponden al perfil 1.1.
+Comprobá el estado y los conteos del manifiesto, los hashes de las partes y sus localizadores SQLite. Compará una muestra con el XML de origen para verificar el orden, los idiomas y los calificadores.

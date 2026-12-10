@@ -271,7 +271,7 @@ que procedan del repositorio y registrar su propia auditoría.
 
 ## Perfil común para varias fuentes
 
-`common-full-metadata-v1.json` normaliza UY y AREANDINA a las mismas familias.
+`common-full-metadata-v1.json` normaliza dos fuentes a las mismas familias.
 Consultar [el contrato común, ejemplos y límites](metadata-export-common.es.md).
 
 Consultá el [catálogo de perfiles](../config/exports/README.md) para elegir una

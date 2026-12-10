@@ -24,17 +24,13 @@ export-mapping-list
 export-mapping-list --directory config/exports
 export-mapping-validate --mapping config/exports/publications-v1.json
 export-mapping-validate --mapping config/exports/common-full-metadata-v1.json
-export-metadata-preview --network AREANDINA --variant processed --mapping config/exports/common-full-metadata-v1.json --limit 3
-export-metadata --networks UY,AREANDINA --variant processed --format jsonl --mapping config/exports/common-full-metadata-v1.json --output /exports
+export-metadata-preview --network RED_A --variant processed --mapping config/exports/common-full-metadata-v1.json --limit 3
+export-metadata --networks RED_A,RED_B --variant processed --format jsonl --mapping config/exports/common-full-metadata-v1.json --output /exports
 export-mapping-validate --mapping config/exports/licenses-v1.json
-export-metadata-preview --network UY --variant processed --mapping config/exports/licenses-v1.json --limit 3
+export-metadata-preview --network RED_A --variant processed --mapping config/exports/licenses-v1.json --limit 3
 ```
 
-El perfil común se comprobó contra los snapshots estudiados de UY y AREANDINA.
-El perfil de clasificación se ejecutó sobre ambas fuentes: 26.700 registros,
-estado `COMPLETE` y cero errores (`exp-d90b244f-2766-4b6f-b2b7-24d66a285fda`).
-Incluyó 51.181 descripciones sin calificar en UY; pueden ser resúmenes, notas o
-afiliaciones. Revisar esta advertencia al construir la entrada para embeddings.
+Las descripciones sin calificar pueden incluir notas o afiliaciones.
 Nuevas rutas o fuentes pueden requerir ampliarlo; no se infiere información ausente.
 No repite `schema` por ocurrencia. `qualifier` se conserva cuando existe; en
 `additionalMetadata`, la ruta completa en `path` conserva esquema y calificador.
@@ -61,6 +57,6 @@ dedicados de tipos, afiliaciones y financiadores, usar
 
 ```text
 export-mapping-validate --mapping config/exports/classification-embeddings-v1.json
-export-metadata-preview --network AREANDINA --mapping config/exports/classification-embeddings-v1.json --limit 3
-export-metadata --networks UY,AREANDINA --variant processed --format jsonl --mapping config/exports/classification-embeddings-v1.json --compression gzip --output /exports
+export-metadata-preview --network RED_A --mapping config/exports/classification-embeddings-v1.json --limit 3
+export-metadata --networks RED_A,RED_B --variant processed --format jsonl --mapping config/exports/classification-embeddings-v1.json --compression gzip --output /exports
 ```
