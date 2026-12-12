@@ -9,6 +9,40 @@ import static org.junit.jupiter.api.Assertions.*;
 class ExportProfilesTest {
     private final ObjectMapper json = new ObjectMapper();
 
+    @Test void bibliographicProfilesKeepDirectAndQualifiedValues() throws Exception {
+        String xml = """
+            <metadata><element name="dc">
+              <element name="title"><field>Hola</field><field name="language">es</field>
+                <element name="alternative"><field>Hello</field><field name="language">en</field></element></element>
+              <element name="description"><field>Nota</field><element name="abstract">
+                <element name="none"><field>Resumen</field></element></element></element>
+              <element name="subject"><field>Historia</field><element name="other"><field>Arte</field></element></element>
+              <element name="identifier"><field>Local</field><element name="dark"><element name="none">
+                <field>ark:/123</field></element></element></element>
+            </element></metadata>
+            """;
+        for (String name : java.util.List.of("publications", "classification-embeddings", "bibliographic-roles")) {
+            var file = java.nio.file.Path.of("config/exports", name + "-v1.json");
+            var data = new XoaiExportMapping(json.readTree(file.toFile())).project(xml);
+            assertEquals(2, data.path("titles").size(), name);
+            assertEquals("Hola", data.at("/titles/0/value").asText(), name);
+            assertEquals("es", data.at("/titles/0/language").asText(), name);
+            assertEquals("Hello", data.at("/titles/1/value").asText(), name);
+            assertEquals("en", data.at("/titles/1/language").asText(), name);
+            if (name.equals("publications")) {
+                assertEquals(json.readTree("[\"Local\",\"ark:/123\"]"), data.get("identifiers"));
+                assertEquals("ark:/123", data.get("dark").textValue());
+                assertEquals(json.readTree("[\"Resumen\"]"), data.get("abstracts"));
+            } else {
+                assertEquals("alternative", data.at("/titles/1/qualifier").textValue());
+                assertEquals("Nota", data.at("/descriptions/0/value").asText(), name);
+                assertEquals("Resumen", data.at("/descriptions/1/value").asText(), name);
+                assertEquals("Historia", data.at("/keywords/0/value").asText(), name);
+                assertEquals("Arte", data.at("/keywords/1/value").asText(), name);
+            }
+        }
+    }
+
     @Test void commonProfileProjectsDirectAndNestedValuesAndFileLinks() throws Exception {
         var file = java.nio.file.Path.of("config/exports/common-full-metadata-v1.json");
         var projection = new XoaiExportMapping(json.readTree(file.toFile()));

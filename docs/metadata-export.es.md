@@ -71,17 +71,17 @@ rechaza claves JSON duplicadas y contenido adicional después del objeto.
 {
   "specVersion": 1,
   "name": "publications",
-  "version": "1.0",
+  "version": "1.1",
   "inputSchema": "xoai",
   "fields": {
     "identifiers": {
-      "select": "dc.identifier.*",
+      "select": ["dc.identifier", "dc.identifier.*"],
       "type": "string",
       "normalize": ["trim"],
       "unique": true
     },
     "titles": {
-      "forEach": "dc.title.*",
+      "forEach": ["dc.title", "dc.title.*"],
       "occurrenceStart": "value",
       "fields": {
         "value": {"select": ":value", "type": "string", "many": false},
@@ -96,6 +96,10 @@ rechaza claves JSON duplicadas y contenido adicional después del objeto.
 `dc.identifier.dark:value` expresa ese campo explícitamente. `:language` selecciona
 el campo del elemento actual. Cada `forEach` produce un array de objetos y evalúa
 sus campos relativos a cada ocurrencia; puede anidarse.
+
+`select` admite una ruta o una lista no vacía de rutas distintas. La unión
+devuelve cada nodo una sola vez en orden de documento. `unique: true` también
+deduplica los valores de nodos distintos después de la normalización.
 
 `*` conserva la semántica recursiva del helper de validación: selecciona elementos
 descendientes y excluye el elemento padre. Por ello `dc.identifier.*` no extrae el

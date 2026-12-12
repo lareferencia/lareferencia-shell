@@ -1,11 +1,11 @@
 {
   "specVersion": 1,
   "name": "publications",
-  "version": "1.0",
+  "version": "1.1",
   "inputSchema": "xoai",
   "fields": {
     "identifiers": {
-      "select": "dc.identifier.*",
+      "select": ["dc.identifier", "dc.identifier.*"],
       "type": "string",
       "many": true,
       "normalize": [
@@ -14,12 +14,12 @@
       "unique": true
     },
     "dark": {
-      "select": "dc.identifier.dark",
+      "select": ["dc.identifier.dark", "dc.identifier.dark.*"],
       "type": "string",
       "many": false
     },
     "titles": {
-      "forEach": "dc.title.*",
+      "forEach": ["dc.title", "dc.title.*"],
       "fields": {
         "value": {
           "select": ":value",
@@ -35,7 +35,7 @@
       "occurrenceStart": "value"
     },
     "abstracts": {
-      "select": "dc.description.abstract",
+      "select": ["dc.description.abstract", "dc.description.abstract.*"],
       "type": "string",
       "many": true
     }

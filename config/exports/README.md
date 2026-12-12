@@ -4,12 +4,12 @@ Estos son los perfiles de ejemplo mantenidos en el repositorio del shell.
 
 | Archivo | Versión | Contenido |
 | --- | --- | --- |
-| `publications-v1.json` | 1.0 | Ejemplo inicial: identificadores, dark, títulos y abstracts. |
+| `publications-v1.json` | 1.1 | Identificadores, dARK, títulos y abstracts, con valores directos y anidados en las rutas seleccionadas. |
 | `common-full-metadata-v1.json` | 1.2 | Metadata en 19 familias comunes. Incluye valores XOAI anidados, calificadores, extensiones con `path` y enlaces a archivos. |
-| `classification-embeddings-v1.json` | 2.0 | Títulos, descripciones y keywords de todas las variantes de Dublin Core. |
-| `bibliographic-roles-v1.json` | 1.0 | Títulos, descripciones, keywords, tipos, afiliaciones y financiadores para el preparador de metadata de embeddings. |
+| `classification-embeddings-v1.json` | 2.1 | Títulos, descripciones y keywords de todas las variantes de Dublin Core, incluidos sus valores directos. |
+| `bibliographic-roles-v1.json` | 1.1 | Títulos, descripciones y keywords directos y anidados, tipos, afiliaciones y financiadores. |
 | `subjects-ford-v1.json` | 1.0 | Registros con una materia cuyo valor empieza por una URI FORD de BECyT o de Perú. Exporta títulos, descripciones y todas las materias. |
-| `licenses-v1.json` | 1.1 | Valores de `dc.rights.*` de hasta 300 puntos de código Unicode. Excluye las URI de `info:eu-repo` y COAR. |
+| `licenses-v1.json` | 1.2 | Valores directos y anidados de `dc.rights` de hasta 300 puntos de código Unicode. Excluye las URI de `info:eu-repo` y COAR. |
 
 Los perfiles se leen desde archivos mediante `--mapping`. Se pueden editar o
 versionar independientemente del JAR. Al instalar el shell, copiar este directorio
@@ -44,7 +44,7 @@ Consultar [la guía de exportación](../../docs/metadata-export.es.md) y
 ## Perfil para clasificación y embeddings
 
 `classification-embeddings-v1.json` exporta `titles`, `descriptions` y
-`keywords` a partir de `dc.title.*`, `dc.description.*` y `dc.subject.*`.
+`keywords` a partir de `dc.title`, `dc.description`, `dc.subject` y sus descendientes.
 Cada array conserva las ocurrencias con su `value`, `language` y `qualifier`
 cuando estos últimos están presentes. Las descripciones pueden incluir
 resúmenes, notas o afiliaciones.
