@@ -300,7 +300,13 @@ export-all-lgk-metadata /exports/lgk-metadata 42 true
 
 | Command | Arguments and options | Description |
 | --- | --- | --- |
-| `clean-orphan-metadata` | `[snapshotId] [networkId] [dryRun]` | Clean metadata store entries not referenced by a snapshot. Provide either `snapshotId` or `networkId`; `snapshotId` takes priority. Default `dryRun=false`. |
+| `clean-orphan-metadata` | `--networkId <id> [--dryRun <true/false>]` | Preview unreferenced XML. Only an explicit `--dryRun false` deletes a bounded batch. |
+
+Run snapshot cleanup first and wait for it to finish. Keep the network idle while inspecting and removing XML. For example, `clean-orphan-metadata --networkId 42` previews the impact on network 42. Check the protected snapshot IDs before running `clean-orphan-metadata --networkId 42 --dryRun false`.
+
+The command protects original and processed XML from the last valid and last harvested snapshots. Missing required catalogs or an empty reference set stop the operation. A deletion run scans up to 5,000,000 entries and deletes up to 1,000,000 candidates. Check both limit flags. Earlier deletions remain in effect after interruption.
+
+**Script migration.** Replace positional arguments and `--snapshotId` with the actual network ID. Omitting `--dryRun` now previews the operation.
 
 ### OpenAIRE Broker
 
