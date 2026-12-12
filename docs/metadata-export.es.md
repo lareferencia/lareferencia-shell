@@ -1,6 +1,6 @@
 # Exportación de metadata para enriquecimientos externos
 
-**Status:** current · **Last verified:** 2026-11-16
+**Status:** current · **Last verified:** 2026-12-12
 
 Los comandos `export-metadata`, `export-mapping-list`, `export-mapping-validate` y
 `export-metadata-preview` exportan entradas trazables para procesos externos.
@@ -48,6 +48,7 @@ También se pueden pasar los comandos al ejecutable del shell. Usar
 | `--max-records`, `--max-bytes` | Predeterminados 10000 y 128MiB. Bytes UTF-8 sin comprimir, incluyendo separadores y envoltorios. Acepta bytes enteros, B, KiB, MiB o GiB. No se admiten límites explícitos para XML individual. |
 | `--compression none\|gzip` | Predeterminado `gzip`. El límite no se refiere al tamaño comprimido. |
 | `--output` | Directorio padre; cada ejecución crea un nuevo `exp-<uuid>`. |
+| `--since-export` | Directorio de una exportación anterior compatible. Emite altas y modificaciones y registra las bajas en `inventory.sqlite`. |
 
 Solo se seleccionan LGK: snapshots válidos, completados y no eliminados. La
 selección se fija al comenzar, aunque aparezca después un LGK más reciente.
@@ -60,6 +61,28 @@ entre archivos: si supera el máximo ocupa un archivo propio y se incrementa
 `warnings.oversizedRecords`. Los números de archivo avanzan en toda la ejecución.
 Los nombres de directorio se sanitizan; la identidad conserva el acrónimo exacto.
 Las colisiones de nombres sanitizados se rechazan antes de exportar.
+
+## Exportación incremental
+
+Para repetir una selección con el mismo perfil, reemplazá `exp-ANTERIOR` por
+el directorio de la última exportación procesada correctamente.
+
+```text
+export-metadata --network UY --variant original --mapping /exports/exp-ANTERIOR/mapping.json --since-export /exports/exp-ANTERIOR --output /exports
+```
+
+La base debe ser v2 `COMPLETE` y coincidir en redes, variante, `--valid-only`
+y hash de perfil. El exportador compara el hash de la variante seleccionada
+para cada ID. El índice de la exportación anterior permite hacerlo aunque el
+snapshot de origen ya no exista. Si cambió el perfil, hacé otra exportación
+completa.
+
+El manifiesto distingue los conteos del lote en `counts` y los cambios de la
+población en `incremental`. Las partes de datos contienen solo altas y cambios.
+En `inventory.sqlite` la tabla `inventory` cubre todos los activos actuales y
+`removed` contiene las bajas por ausencia o salida de filtros. Consultá esta
+última incluso si el comando exportó cero registros. Al avanzar, usá el nuevo
+paquete como base solo después de aplicar correctamente el lote y sus bajas.
 
 ## Mapeos XOAI
 

@@ -223,6 +223,11 @@ export-mapping-validate --mapping /config/exports/publications-v1.json
 export-metadata-preview --network RCAAP --mapping /config/exports/publications-v1.json --limit 5
 ```
 
+With `--since-export /exports/exp-previous`, the data files contain only new
+and updated records. Use the same networks, variant, validity filter and
+mapping as the previous complete package. Check `inventory.sqlite` for removals
+even if the export wrote no data parts. See the [incremental export guide](docs/metadata-export.es.md#exportación-incremental).
+
 Pass the completed `exp-…` directory to the installed Python commands for
 rights, enrichment or embeddings. [Processing workflows](https://github.com/LA-Referencia-IOI/lareferencia-metadata-tools).
 

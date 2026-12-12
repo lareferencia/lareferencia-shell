@@ -31,10 +31,12 @@ public class MetadataExportCommands {
             @ShellOption(value = "--max-bytes", defaultValue = ShellOption.NULL, help = "Uncompressed bytes, KiB, MiB or GiB; default 128MiB") String maxBytes,
             @ShellOption(value = "--compression", defaultValue = "gzip", help = "none or gzip") String compression,
             @ShellOption(value = "--valid-only", defaultValue = "false", help = "Exclude active invalid records") boolean validOnly,
+            @ShellOption(value = "--since-export", defaultValue = ShellOption.NULL,
+                    help = "Previous COMPLETE export directory. Emit changes and store the current population and removals in inventory.sqlite") String sinceExport,
             @ShellOption(value = "--output", help = "Parent directory for new export package") String output) throws Exception {
         var request = request(network, networks, allNetworks, variant, format, mapping, layout, partitionBy,
                 maxRecords, maxBytes, compression, validOnly, output);
-        var result = service.export(request);
+        var result = sinceExport == null ? service.export(request) : service.export(request, Path.of(sinceExport));
         String summary = result.status() + ": " + result.directory() + "\nAttempted: " + result.attempted()
                 + "; exported: " + result.exported() + "; filtered: " + result.filtered() + "; errors: " + result.errors();
         if (!result.successful() && context.getInteractionMode() != InteractionMode.INTERACTIVE)

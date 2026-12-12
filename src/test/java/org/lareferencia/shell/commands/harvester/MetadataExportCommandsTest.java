@@ -44,7 +44,7 @@ class MetadataExportCommandsTest {
         assertThrows(IllegalArgumentException.class, () -> MetadataExportCommands.request("A", "B", false, "original", "xml", null, "collection", "none", null, null, "gzip", false, "exports"));
     }
     private String invoke() throws Exception {
-        return commands.exportMetadata("RCAAP", null, false, "processed", "jsonl", "mapping.json", "collection", "network", null, null, "gzip", false, "exports");
+        return commands.exportMetadata("RCAAP", null, false, "processed", "jsonl", "mapping.json", "collection", "network", null, null, "gzip", false, null, "exports");
     }
     @Test void partialExportFailsInBatchAndReturnsSummaryInteractively() throws Exception {
         when(service.export(any())).thenReturn(new MetadataExportService.Result(Path.of("exports/exp-test"), "PARTIAL", 2, 1, 0, 1));
@@ -60,17 +60,17 @@ class MetadataExportCommandsTest {
         assertEquals(0, mapper.getExitCode(new IllegalStateException("FAILED")));
     }
     @Test void actualShellParserExecutesFlagsAndPropagatesBatchFailures() throws Exception {
-        when(service.export(any())).thenReturn(new MetadataExportService.Result(Path.of("exports/exp-test"), "PARTIAL", 2, 1, 0, 1));
+        when(service.export(any(), eq(Path.of("exports/exp-base")))).thenReturn(new MetadataExportService.Result(Path.of("exports/exp-test"), "PARTIAL", 2, 1, 0, 1));
         Terminal terminal = mock(Terminal.class);
         when(terminal.writer()).thenReturn(new PrintWriter(new StringWriter()));
         Shell shell = new Shell(mock(ResultHandlerService.class), catalog, terminal, context, mock(ExitCodeMappings.class));
         shell.setArgumentResolvers(new CommandExecution.CommandExecutionHandlerMethodArgumentResolvers(List.of(
                 new org.springframework.shell.standard.ShellOptionMethodArgumentResolver(new org.springframework.core.convert.support.DefaultConversionService(), null))));
-        Input input = () -> "export-metadata --network RCAAP --variant processed --format jsonl --mapping mapping.json --all-networks false --output exports";
+        Input input = () -> "export-metadata --network RCAAP --variant processed --format jsonl --mapping mapping.json --all-networks false --since-export exports/exp-base --output exports";
         java.util.concurrent.atomic.AtomicBoolean provided = new java.util.concurrent.atomic.AtomicBoolean();
         Exception error = assertThrows(Exception.class, () -> shell.run(() -> provided.getAndSet(true) ? null : input));
         assertTrue(error.getMessage().contains("PARTIAL"), () -> error.toString() + " cause=" + error.getCause());
-        verify(service).export(argThat(request -> request.networks().equals(List.of("RCAAP")) && !request.allNetworks()));
+        verify(service).export(argThat(request -> request.networks().equals(List.of("RCAAP")) && !request.allNetworks()), eq(Path.of("exports/exp-base")));
     }
     @Test void actualShellDefaultsAndBareFlagsReachTheService() throws Exception {
         when(service.export(any())).thenReturn(new MetadataExportService.Result(Path.of("exports/exp-test"), "COMPLETE", 1, 1, 0, 0));
