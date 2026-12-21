@@ -51,9 +51,14 @@ class ExportProfilesTest {
               <element name="dc">
                 <element name="identifier">
                   <field name="value">Local ID</field>
-                  <element name="uri"><element name="none">
-                    <field name="value">https://hdl.handle.net/20.500.12585/9745</field>
-                  </element></element>
+                  <element name="uri">
+                    <element name="none">
+                      <field name="value">https://hdl.handle.net/20.500.12585/9745</field>
+                    </element>
+                    <element name="es">
+                      <field name="value">https://example.org/es/9745</field>
+                    </element>
+                  </element>
                 </element>
                 <element name="date"><element name="issued"><element name="none">
                   <field name="value">2017</field>
@@ -83,10 +88,14 @@ class ExportProfilesTest {
             </metadata>
             """);
 
-        assertEquals(2, result.path("identifiers").size());
+        assertEquals(3, result.path("identifiers").size());
         assertEquals("Local ID", result.at("/identifiers/0/value").asText());
         assertEquals("https://hdl.handle.net/20.500.12585/9745", result.at("/identifiers/1/value").asText());
-        assertEquals("uri.none", result.at("/identifiers/1/qualifier").asText());
+        assertEquals("uri", result.at("/identifiers/1/qualifier").asText());
+        assertTrue(result.at("/identifiers/1/language").isMissingNode());
+        assertEquals("https://example.org/es/9745", result.at("/identifiers/2/value").asText());
+        assertEquals("uri", result.at("/identifiers/2/qualifier").asText());
+        assertEquals("es", result.at("/identifiers/2/language").asText());
         assertEquals("2017", result.at("/dates/0/value").asText());
         assertEquals("Nested author", result.at("/creators/0/value").asText());
         assertEquals(1, result.path("contributors").size());
