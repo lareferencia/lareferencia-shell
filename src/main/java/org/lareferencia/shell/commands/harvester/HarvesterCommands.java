@@ -48,6 +48,11 @@ import org.springframework.transaction.annotation.Transactional;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Path;
+import org.lareferencia.core.transfer.NetworkXlsxTransfer;
+import org.springframework.context.annotation.Lazy;
+import org.lareferencia.core.transfer.NetworkTransferDtos.ImportMode;
+import org.springframework.beans.factory.annotation.Value;
 import java.util.*;
 
 @ShellComponent
@@ -58,7 +63,10 @@ public class HarvesterCommands {
 
 	@Autowired
 	ISnapshotStore snapshotStore;
-	@Autowired ObjectMapper objectMapper;
+	@Autowired @Lazy NetworkXlsxTransfer networkTransfer;
+
+	@Value("${workflow.engine:legacy}")
+	String workflowEngine;
 
 	// @Autowired
 	// IMetadataStore metadataStore;
@@ -132,31 +140,35 @@ public class HarvesterCommands {
 		return str.length() <= maxLen ? str : str.substring(0, maxLen - 2) + "..";
 	}
 
-	@ShellMethod("Dump networks/repositories table data to excel")
-	public String networksTableDump(String excelFileFullPath) throws Exception {
-		new NetworkXlsxTransfer(networkRepository, validatorRepository, transformerRepository, objectMapper)
-				.exportTo(excelFileFullPath);
+    private String transferEngine() {
+        if (!"legacy".equals(workflowEngine) && !"flowable".equals(workflowEngine)) {
+            throw new IllegalArgumentException("workflow.engine must be legacy or flowable");
+        }
+        return workflowEngine;
+    }
 
-		return "networks dumped to: " + excelFileFullPath;
-	}
+    @ShellMethod("Export sources and their action policies to an Admin-compatible workbook")
+    public String networksTableDump(String excelFileFullPath) throws IOException {
+        Files.write(Path.of(excelFileFullPath), networkTransfer.exportWorkbook(transferEngine()));
+        return "networks dumped to: " + excelFileFullPath;
+    }
 
-	@ShellMethod("Update networks/repositories table data from excel")
-	public String networksTableUpdate(String excelFileFullPath) throws Exception {
+    @ShellMethod("Back up sources and import an Admin-compatible workbook")
+    public String networksTableUpdate(String excelFileFullPath) throws IOException {
+        String engine = transferEngine();
+        Path input = Path.of(excelFileFullPath);
+        if (Files.size(input) > NetworkXlsxTransfer.MAX_FILE_BYTES) {
+            throw new IllegalArgumentException("The XLSX must be at most 10 MiB");
+        }
+        byte[] workbook = Files.readAllBytes(input);
+        Path backup = Path.of(excelFileFullPath + ".backup.xlsx");
+        System.out.println("making backup to:" + backup);
+        Files.write(backup, networkTransfer.exportWorkbook(engine));
 
-		String backupFileFullPath = excelFileFullPath + ".backup.xlsx";
-		System.out.println("making backup to:" + backupFileFullPath);
-
-		new NetworkXlsxTransfer(networkRepository, validatorRepository, transformerRepository, objectMapper)
-				.exportTo(backupFileFullPath);
-
-		System.out.println("Updating db from:" + excelFileFullPath);
-
-		new NetworkXlsxTransfer(networkRepository, validatorRepository, transformerRepository, objectMapper)
-				.importFrom(excelFileFullPath);
-
-		return "networks updated from: " + excelFileFullPath;
-	}
-
+        System.out.println("Updating db from:" + input);
+        networkTransfer.importWorkbook(workbook, ImportMode.UPSERT, engine, "shell");
+        return "networks updated from: " + excelFileFullPath;
+    }
 
 	private void upload_fields(String filename) throws Exception {
 
