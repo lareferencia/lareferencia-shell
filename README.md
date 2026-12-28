@@ -274,8 +274,48 @@ export-all-lgk-metadata /exports/lgk-metadata 42 true
 | --- | --- | --- |
 | `list-networks` | none | List networks/repositories with ID, acronym, name, and publication flag. |
 | `list-snapshots` | `<networkId> [includeDeleted]` | List snapshots for a network. Default `includeDeleted=false`. |
-| `networks-table-dump` | `<excelFileFullPath>` | Export network table properties and attributes to an Excel file. |
-| `networks-table-update` | `<excelFileFullPath>` | Backup current network table data to `<excelFileFullPath>.backup.xlsx` and update DB values from Excel. |
+| `networks-table-dump` | `<excelFileFullPath>` | Export sources, tags and action policies in the Admin XLSX format. |
+| `networks-table-update` | `<excelFileFullPath>` | Back up all sources to `<excelFileFullPath>.backup.xlsx`, validate the workbook and upsert sources by acronym. |
+
+### Source spreadsheets
+
+Run these commands from the Shell directory with Harvester stopped or the
+affected sources idle. Use Admin for live changes that need queue checks or
+immediate rescheduling.
+
+```bash
+./lareferencia-shell.jar networks-table-dump /tmp/sources.xlsx
+# Edit a copy or transfer the workbook to the destination.
+./lareferencia-shell.jar networks-table-update /tmp/sources.xlsx
+```
+
+In `config/application.properties.d/05-harvester.properties`, match the
+destination Harvester settings before importing or exporting.
+
+```properties
+workflow.engine=legacy
+api-v5.attribute-profiles-location=file:../lareferencia-lrharvester-app/config/attribute-profiles
+```
+
+Use `flowable` for a Flowable installation. This setting selects stored policies
+without starting an engine. If the Harvester directory is elsewhere, point the
+profile location at its installed JSON directory, for example
+`file:/etc/lrharvester/attribute-profiles`. Install the referenced profiles,
+validators, transformers and action catalogue in the destination first.
+An unknown action fails validation. The workbook carries no engine identifier.
+
+Both commands use Admin's 21-column `Fuentes` sheet. The update command writes
+a backup in the same format, validates every row and applies the changes in one
+transaction. It preserves policies and tags omitted by older 19-column exports.
+These files cannot restore missing policies on a new source. Review the initial
+schedule before starting Harvester. A present but empty `tagsJson` clears tags.
+An empty `actionsJson` leaves policies alone.
+
+**Upgrade from older Shell versions.** A blank or missing `published` now means
+`false`. Use explicit `true` or `false`. Blank metadata prefix and storage schema
+default to `oai_dc` and `xoai`. Invalid profiles, action settings and publication
+flags must be corrected before import. Shell does not notify a running Harvester
+of cron changes. Reschedule affected sources in Admin or restart Harvester.
 
 ### Validators and Transformers
 

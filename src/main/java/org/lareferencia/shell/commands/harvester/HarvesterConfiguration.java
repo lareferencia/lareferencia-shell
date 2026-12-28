@@ -20,6 +20,14 @@
  */
 package org.lareferencia.shell.commands.harvester;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.lareferencia.core.transfer.NetworkAttributeProfiles;
+import org.lareferencia.core.transfer.NetworkXlsxTransfer;
+import org.lareferencia.core.task.TransactionManagerConfig;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Import;
+import org.springframework.context.annotation.Lazy;
+import org.springframework.core.io.ResourceLoader;
 import org.lareferencia.core.service.management.SnapshotLogService;
 import org.lareferencia.core.task.NetworkActionExecutorConfig;
 import org.lareferencia.core.task.TaskManagerConfig;
@@ -38,11 +46,22 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 @EnableJpaRepositories(value = "org.lareferencia.core.repository.jpa")
 // Shell commands do not run background actions. In particular, migrations must
 // start before the persisted TaskManager configuration table exists.
-@ComponentScan(basePackages = "org.lareferencia.core", excludeFilters = @ComponentScan.Filter(
-        type = FilterType.ASSIGNABLE_TYPE,
-        classes = { TaskManagerConfig.class, TaskManagerRuntimeConfigurationService.class,
-                NetworkActionExecutorConfig.class }))
+@ComponentScan(basePackages = "org.lareferencia.core", excludeFilters = {
+        @ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE,
+                classes = { TaskManagerConfig.class, TaskManagerRuntimeConfigurationService.class,
+                        NetworkActionExecutorConfig.class, TransactionManagerConfig.class }),
+        // workflow.engine selects the stored action catalogue, never a running BPMN engine.
+        @ComponentScan.Filter(type = FilterType.REGEX, pattern = "org[.]lareferencia[.]core[.]flowable[.].*")
+})
+@Import(NetworkXlsxTransfer.class)
 public class HarvesterConfiguration {
+
+    @Bean
+    @Lazy
+    public NetworkAttributeProfiles networkAttributeProfiles(ResourceLoader loader, ObjectMapper json,
+            @Value("${api-v5.attribute-profiles-location:file:../lareferencia-lrharvester-app/config/attribute-profiles}") String location) {
+        return new NetworkAttributeProfiles(loader, json, location);
+    }
 
     // snapshotLogService bean
     @Bean
